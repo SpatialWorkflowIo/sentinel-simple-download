@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-simple-download"
+version = "0.1.0"
+description = "Beginner-friendly Sentinel imagery fetcher with optional clipping"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+]
+
+[project.scripts]
+sentinel-simple-download = "sentinel_simple_download.cli:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sentinel_simple_download*"]
+
+[tool.pytest.ini_options]
+addopts = "-q --cov=sentinel_simple_download --cov-report=term-missing --cov-fail-under=100"
+testpaths = ["tests"]
+
